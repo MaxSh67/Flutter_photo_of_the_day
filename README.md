@@ -1,17 +1,42 @@
-# photo_of_the_day_sharanov
+# Приложение «Фото дня»
 
-A new Flutter project.
+Описание: Приложение загружает случайные фотографии собак или пейзажей. Демонстрирует асинхронную загрузку данных с индикатором загрузки и обработкой ошибок.
+Автор: Шаранов Максим Иванович, группа ИСП-242
 
-## Getting Started
+## Стек и версии
 
-This project is a starting point for a Flutter application.
+- **Flutter:** 3.47.9
+- **Dart:** 3.13.7
+- **Платформа:** Web (Chrome)
+- **Пакет:** http 
 
-A few resources to get you started if this is your first Flutter project:
+## Скриншот приложения
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+![Скриншот приложения](img/step2_Шаранов.png)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Как запустить
+
+```bash
+git clone https://github.com/MaxSh67/Flutter_photo_of_the_day.git
+cd photo_of_the_day_sharanov
+flutter pub get
+flutter run -d chrome
+```
+
+## 6. Что изучили
+
+1. Научилися работать с асинхронными операциями, которые возвращают результат не сразу, а в будущем.
+2. Правильно обновлять UI до и после завершения Future, чтобы показать загрузку и результат.
+3. Три состояния экрана - загрузка, ошибка, результат. Научилися переключать UI в зависимости от состояния.
+
+## 7. Ответы на вопросы
+
+1. **Future<T>** - это объект, который обещает вернуть значение типа T в будущем. Отличается от обычного возвращаемого значения тем, что результат появляется не сразу, а после завершения асинхронной операции. Сейчас результата нет, но он будет позже.
+
+2. **await** приостанавливает выполнение текущей функции до получения результата Future. Он не блокирует весь поток - другие части программы продолжают работать, UI остаётся живым, пользователь может взаимодействовать с приложением.
+
+3. В начале - чтобы сразу показать индикатор загрузки `_isLoading = true` и сбросить предыдущий результат. В конце - чтобы скрыть загрузку `_isLoading = false` и показать полученное фото или ошибку.
+
+4. `_fetchPhoto` без скобок - передаётся ссылка на функцию, а не результат её вызова. Кнопка вызовет её только при нажатии. Если написать `_fetchPhoto()`, функция выполнится сразу при построении виджета, ещё до нажатия.
+
+5. `Image.network()` загружает картинку из интернета по URL. `Image.asset()` - из локальных файлов проекта. Первый зависит от сети, второй работает офлайн.
